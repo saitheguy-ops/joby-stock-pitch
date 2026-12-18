@@ -1,12 +1,10 @@
-# JOBY Stock Pitch Builder
+# JOBY stock pitch builder
 
-A web app that builds a complete, sourced investment pitch on **Joby Aviation (NYSE: JOBY)**, an eVTOL air-taxi company whose core air-taxi business has no revenue yet. It pulls live data from SEC EDGAR, Yahoo Finance and Google News, values the company with an interactive scenario DCF, and produces a one-page, printable pitch. Every number links to its source and date. If a source is down, the app says so instead of guessing.
+A web app that builds a sourced investment pitch on Joby Aviation (NYSE: JOBY). Joby makes eVTOL air taxis, and its air-taxi business has no revenue yet. The app pulls live data from SEC EDGAR, Yahoo Finance and Google News, values the company with a scenario DCF you can edit, and puts the case on one printable page. Every number links to its source and date. If a source is down, the app says so instead of guessing.
 
-> **Educational project, not investment advice.**
+The home page (`/`) is a briefing with the current call: verdict, price target, a status scorecard, what changed, upcoming events and things to watch. A Claude Code session writes it in [`content/briefing.md`](content/briefing.md) and can only cite facts from [`data/snapshot.json`](data/snapshot.json). The other tabs hold the live details behind it.
 
-**Briefing (home page).** `/` shows the current call: verdict, price target, a status scorecard, what changed, upcoming events and things to watch. The text is written by a Claude Code session in [`content/briefing.md`](content/briefing.md), citing only [`data/snapshot.json`](data/snapshot.json). The other tabs are the live "Details" behind it.
-
-**Refreshing.** Say *"refresh the Joby briefing"* to Claude Code. It follows [docs/REFRESH.md](docs/REFRESH.md): `npm run snapshot`, compare with the last briefing, change [assumptions](content/assumptions.json) only with logged evidence, rewrite the briefing, archive a dated copy in `content/briefings/`, run `npm run briefing:check`, lint, tests and build, then push to `main`. No API keys are used.
+To refresh it, tell Claude Code "refresh the Joby briefing". It follows [docs/REFRESH.md](docs/REFRESH.md): run `npm run snapshot`, compare against the last briefing, change the [assumptions](content/assumptions.json) only when there's logged evidence, rewrite the briefing, save a dated copy in `content/briefings/`, run `npm run briefing:check`, lint, tests and build, then push to `main`. No API keys are involved.
 
 ![Briefing page](docs/screenshots/briefing.png)
 
@@ -16,32 +14,32 @@ A web app that builds a complete, sourced investment pitch on **Joby Aviation (N
 
 ## Why this was hard
 
-Valuing Joby was much harder than valuing a typical company, because it isn't profitable and its core air-taxi business hasn't earned any revenue yet. Its small existing revenue (about $53M in 2025, mostly from Blade charter flights) says little about the air-taxi network it's building. Normal tools like the P/E ratio, revenue multiples or a DCF built on today's cash flows don't work when there are no earnings to start from. I had to evaluate it with completely different metrics:
+Joby isn't profitable, and its air-taxi business hasn't earned anything yet. The revenue it does have (about $53M in 2025, mostly Blade charter flights) says little about the air-taxi network it's building. P/E, revenue multiples and a DCF built on today's cash flows all need earnings to start from, so I used different measures:
 
-- **Cash runway:** how many quarters Joby can keep operating before it needs more money
-- **Cash burn and dilution:** how fast it spends, and how much existing shareholders get diluted when it raises more
-- **Certification milestones:** how close it is to FAA approval to fly paying passengers
-- **Future fleet economics:** a bear/base/bull model of how many aircraft it could fly and what each one could earn
-- **What the price assumes:** a reverse DCF asking how big Joby must get to justify today's stock price
+- Cash runway: how many quarters Joby can keep going before it needs more money
+- Cash burn and dilution: how fast it spends, and how much shareholders get diluted each time it raises
+- Certification: how close it is to FAA approval to fly paying passengers
+- Fleet economics: a bear/base/bull model of how many aircraft it could fly and what each one could earn
+- A reverse DCF: how big Joby has to get to justify today's stock price
 
-## Key findings (snapshot: Nov 4, 2026, before Q3 2026 results)
+## Findings (snapshot: Nov 4, 2026, before Q3 2026 results)
 
-- **The price assumes a big fleet.** At ~$5.16, a reverse DCF holding my base-case economics fixed needs **~2,640 aircraft in service by 2035** vs. 800 in my base case. My probability-weighted value is **$4.19 (−19%) → SELL by a disclosed ±15% rule**. Price from [Yahoo Finance](https://finance.yahoo.com/quote/JOBY/); model on the Valuation page.
-- **Cash buys ~2–3 years, but dilution continues.** $2.26B of cash and short-term investments against $202M of Q2 free-cash-flow burn is **~11 quarters of runway**, or ~9 pro forma for the ~$450M cash portion of the pending Resonant acquisition ([10-Q](https://www.sec.gov/Archives/edgar/data/1819848/000181984826000435/joby-20260630.htm), [8-K](https://www.sec.gov/Archives/edgar/data/1819848/000162828026055505/joby-20260808.htm)). The share count is **up 64% since Aug 2021**, and a $750M at-the-market program is in place ([424B5](https://www.sec.gov/Archives/edgar/data/1819848/000162828026055507/atm424b5.htm)).
-- **Certification is close but not done.** Joby reports being ~75% through stage 4 of 5 of FAA type certification and targets first passengers in 2026 ([10-Q](https://www.sec.gov/Archives/edgar/data/1819848/000181984826000435/joby-20260630.htm)). The most valuable assumptions are **fleet at scale, margin, launch year and ramp speed**.
+- At about $5.16, a reverse DCF that holds my base-case economics fixed needs about 2,640 aircraft in service by 2035. My base case has 800. My probability-weighted value is $4.19, 19% below the price, which is a SELL under the ±15% rule I set up front. Price from [Yahoo Finance](https://finance.yahoo.com/quote/JOBY/); the model is on the Valuation page.
+- Joby has $2.26B in cash and short-term investments against $202M of free-cash-flow burn in Q2. That's about 11 quarters of runway, or about 9 after the roughly $450M cash part of the pending Resonant acquisition ([10-Q](https://www.sec.gov/Archives/edgar/data/1819848/000181984826000435/joby-20260630.htm), [8-K](https://www.sec.gov/Archives/edgar/data/1819848/000162828026055505/joby-20260808.htm)). The share count is up 64% since Aug 2021, and a $750M at-the-market program is in place ([424B5](https://www.sec.gov/Archives/edgar/data/1819848/000162828026055507/atm424b5.htm)), so dilution will keep going.
+- Joby says it's about 75% through stage 4 of 5 of FAA type certification and is aiming for first passengers in 2026 ([10-Q](https://www.sec.gov/Archives/edgar/data/1819848/000181984826000435/joby-20260630.htm)). The assumptions that move the value most are fleet size at scale, margin, launch year and how fast it ramps.
 
 ## Pages
 
-0. **Briefing** (`/`): verdict, scorecard, what changed, events timeline, things to watch; warns when the data is more than 14 days old.
+0. Briefing (`/`): verdict, scorecard, what changed, events timeline and things to watch. It warns when the data is more than 14 days old.
 
-Details pages, each led by a live 3-line summary with long tables and charts in collapsible sections:
+The detail pages each open with a live three-line summary, with the long tables and charts in collapsible sections.
 
-1. **Overview**: snapshot in the company's own words, price chart (1M/1Y/5Y/Max), market cap, shares, 52-week range, runway.
-2. **Financials**: income statement, balance sheet and cash flow from EDGAR XBRL (annual and quarterly), with charts of cash, burn and share count; runway and dilution math shown.
-3. **Valuation**: editable bear/base/bull DCF, probability-weighted target, sensitivity grid, tornado, reverse DCF, live comps. See [docs/VALUATION.md](docs/VALUATION.md).
-4. **News & Catalysts**: tagged news timeline, earnings date, dated milestones from filings, recent 8-Ks.
-5. **Risks**: seven risk themes built from the latest 10-K Risk Factors, live data and headlines.
-6. **The Pitch**: one page rendered from [`content/pitch.md`](content/pitch.md) (labeled DRAFT) beside a live check panel; print/PDF-ready.
+1. Overview: the company in its own words, a price chart (1M/1Y/5Y/Max), market cap, shares, 52-week range and runway.
+2. Financials: income statement, balance sheet and cash flow from EDGAR XBRL (annual and quarterly), with charts of cash, burn and share count, and the runway and dilution math.
+3. Valuation: editable bear/base/bull DCF, probability-weighted target, sensitivity grid, tornado chart, reverse DCF and live comps. [docs/VALUATION.md](docs/VALUATION.md) walks through it.
+4. News & Catalysts: a tagged news timeline, the earnings date, dated milestones from filings and recent 8-Ks.
+5. Risks: seven risk themes built from the latest 10-K risk factors, live data and headlines.
+6. The Pitch: one page rendered from [`content/pitch.md`](content/pitch.md) (labeled DRAFT) next to a live check panel. It prints to PDF cleanly.
 
 ## Run it
 
@@ -49,7 +47,7 @@ Details pages, each led by a live 3-line summary with long tables and charts in 
 npm install && npm run dev
 ```
 
-Open http://localhost:3000. No API keys are needed. Optionally set `SEC_USER_AGENT="Your Name you@example.com"` (see `.env.example`); the SEC asks automated clients to identify themselves.
+Open http://localhost:3000. You don't need any API keys. You can set `SEC_USER_AGENT="Your Name you@example.com"` (see `.env.example`), since the SEC asks automated clients to identify themselves.
 
 ```bash
 npm test            # unit tests: DCF, probability weighting, runway, dilution, parsing, snapshot, briefing
@@ -60,31 +58,35 @@ npm run snapshot:check    # validate it (sources, dates, 60-day news window, sta
 npm run briefing:check    # lint content/briefing.md; every URL must be in the snapshot
 ```
 
-Deploy: import the repo into Vercel (free tier) with no configuration. Set `SIMULATE_OUTAGE=all` (or `sec`, `yahoo`, `news`) locally to see how each page degrades when a source is down.
+To deploy, import the repo into Vercel (free tier works) with no extra configuration. Set `SIMULATE_OUTAGE=all` (or `sec`, `yahoo`, `news`) locally to see how each page behaves when a source is down.
 
 ## Tech stack
 
-Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Recharts · `yahoo-finance2` · SEC EDGAR JSON APIs · Google News RSS (`fast-xml-parser`) · `react-markdown` · Vitest · Playwright (screenshots)
+- Next.js 16 (App Router, Cache Components) and TypeScript
+- Tailwind CSS v4 and Recharts
+- `yahoo-finance2`, SEC EDGAR JSON APIs, and Google News RSS via `fast-xml-parser`
+- `react-markdown`
+- Vitest, plus Playwright for screenshots
 
 ## Design choices
 
-- **Primary sources first.** Financials come from SEC XBRL, not a data vendor. Quarterly cash flows are derived from year-to-date filings (Q2 = H1 − Q1) and flagged in the tables.
-- **Caching.** Each data source is cached for about an hour (`use cache` + `cacheLife`), and pages stream data in at request time. Errors are never cached, and the build needs no network access.
-- **Assumptions are mine and labeled.** Each one has a plain-language tooltip explaining why it matters. Live inputs (cash, debt, shares, burn, price) are sourced and cannot be edited.
-- **Pending deals.** The Resonant acquisition is treated as value-neutral in the DCF and only reduces cash in the pro-forma runway. The adjustment is curated in `src/lib/adjustments.ts` with its 8-K link.
-- **News tags** use visible keyword rules, so you can see (and argue with) why each headline is a catalyst or a risk.
-- **Comps** are re-verified as listed on every refresh and converted to USD when a company reports in another currency.
-- **Yahoo host fallback.** If one Yahoo host is blocked on your network, requests retry on Yahoo's equivalent host.
-- Dark mode follows the OS; printing is always light.
+- Financials come straight from SEC XBRL instead of a data vendor. Quarterly cash flows are worked out from year-to-date filings (Q2 = H1 − Q1) and flagged in the tables.
+- Each data source is cached for about an hour (`use cache` + `cacheLife`), and pages stream data in at request time. Errors are never cached, and the build doesn't need network access.
+- The assumptions are mine and labeled as mine. Each has a tooltip saying why it matters. Live inputs (cash, debt, shares, burn, price) are sourced and can't be edited.
+- The DCF treats the pending Resonant acquisition as value-neutral, and it only lowers cash in the pro-forma runway. The adjustment lives in `src/lib/adjustments.ts` with its 8-K link.
+- News tags come from visible keyword rules, so you can see (and argue with) why a headline counts as a catalyst or a risk.
+- Comps are re-checked as still listed on every refresh, and converted to USD when a company reports in another currency.
+- If one Yahoo host is blocked on your network, requests retry on Yahoo's other host.
+- Dark mode follows the OS, and printing is always light.
 
 ## What I learned
 
-- **Valuing a pre-revenue company is about scenarios, not one forecast.** Joby's air-taxi business has no revenue yet, so P/E and EV/Sales say little. A bear/base/bull DCF weighted by probability was the honest way to value it. It also showed how much the answer depends on judgment: $3.69 of my $4.19 target comes from the bull case alone.
-- **A reverse DCF makes a pitch easier to argue.** Instead of only asking "what is it worth?", I asked "what does today's price assume?" The answer, about 2,640 aircraft in service by 2035, is one concrete number that anyone can debate.
-- **Cash runway and dilution matter as much as the business.** For a company burning about $200M a quarter, the 10-Q's cash balance, the share count on each cover page, and the $750M at-the-market program say a lot about what existing shareholders will own later.
-- **Primary sources beat summaries.** Reading the 10-K risk factors, 10-Qs, 8-Ks and the 424B5 directly taught me where each number comes from, and that every claim in a pitch needs a source and a date.
-- **Automation needs checking.** My keyword rules tagged "Air Force raises Joby's autonomy bet to $37M" as a stock offering because it matched "raises … $". It was a contract, which is good news. Every automated label has to be checked by a person.
-- **An analysis has an expiration date.** Joby reported Q3 results the same day I finished the first draft, so the app shows an as-of date on everything, and the written pitch has to be re-checked after each earnings report.
+- A pre-revenue company needs scenarios, not one forecast. With no air-taxi revenue, P/E and EV/Sales don't say much, so I weighted bear, base and bull DCFs by probability. That also showed how much the answer rests on judgment: $3.69 of my $4.19 target comes from the bull case alone.
+- A reverse DCF gives you something concrete to argue about. Asking "what does today's price assume?" instead of "what is it worth?" came out to about 2,640 aircraft in service by 2035, one number anyone can push back on.
+- For a company burning about $200M a quarter, cash runway and dilution matter as much as the business. The 10-Q cash balance, the share count on each cover page and the $750M at-the-market program say a lot about how much current shareholders will own later.
+- Reading the 10-K risk factors, 10-Qs, 8-Ks and the 424B5 myself taught me where each number comes from, and that every claim in a pitch needs a source and a date.
+- Automated labels need a person to check them. My keyword rules tagged "Air Force raises Joby's autonomy bet to $37M" as a stock offering because it matched "raises … $". It was a contract, which is good news.
+- Analysis goes stale. Joby reported Q3 results the same day I finished the first draft, so everything in the app shows an as-of date, and the written pitch has to be re-checked after each earnings report.
 
 ## Repo map
 
